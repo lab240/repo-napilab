@@ -154,6 +154,7 @@ chmod +x /usr/local/bin/build-napilab-repo.sh
 | `modlink` | Modbus TCP → RTU bridge (polls TCP devices, serves RTU) | napilab/modlink | Go, amd64 + arm64 |
 | `mbus-gw-t2r` | Multithreaded Modbus TCP → RTU gateway | napilab/mbus-gw-t2r | CMake + cross-toolchain |
 | `i2cscan` | I2C bus scanner, identifies chips by ID registers | [lab240/i2cscan](https://github.com/lab240/i2cscan) | gcc, static |
+| `rkdeveloptool` | Rockchip USB flashing tool (maskrom / loader), udev rule for non-root use | [rockchip-linux/rkdeveloptool](https://github.com/rockchip-linux/rkdeveloptool) | docker, Debian bullseye (glibc 2.31): Ubuntu 20.04+ / Debian 11+ |
 | `napi-switchd` | NAPI-Switch management daemon: REST API, web UI, health watchdog | [lab240/napiswitch](https://github.com/lab240/napiswitch) (`backend/`) | Go, arm64 only; script `build-napi-switch.sh` |
 | `napi-mrp` | MRP (IEC 62439-2) ring daemon: Microchip `mrp_server` + `mrp` | [microchip-ung/mrp](https://github.com/microchip-ung/mrp), pinned in napiswitch `backend/deploy/build-deb.sh` | CMake, Debian trixie sysroot, arm64 + amd64; built with `napi-switchd` |
 | `telegraf-light` | Telegraf with NaPi plugins only (cpu, modbus, snmp, mqtt_consumer, host metrics → influxdb_v2): 22 MB instead of 300, ~20 MB RSS. Replaces the `telegraf` package | [lab240/telegraf-ligth](https://github.com/lab240/telegraf-ligth), Telegraf version and plugins in `version.env`, `plugins.txt` | Go, arm64 only |
@@ -187,6 +188,13 @@ sudo build-napilab-repo.sh telegraf-light
 sudo build-napilab-repo.sh napi-avahi
 sudo build-napilab-repo.sh influxdb2
 sudo build-napilab-repo.sh donoff-server
+```
+
+`rkdeveloptool` is built on a host with docker, not on the VPS (the binaries must run on
+Ubuntu 20.04/22.04, which have no rkdeveloptool package):
+
+```bash
+PUBLISH=1 scripts/build-rkdeveloptool.sh   # builds amd64 + arm64, scp + reprepro includedeb
 ```
 
 ### Add a new package
@@ -267,6 +275,7 @@ scripts/
     build-napi-avahi.sh
     build-influxdb2.sh
     build-donoff-server.sh
+    build-rkdeveloptool.sh           # runs on a docker host, not on the VPS
     build-napilab-repo.sh            # orchestrator script
 ```
 
