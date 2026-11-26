@@ -152,7 +152,7 @@ chmod +x /usr/local/bin/build-napilab-repo.sh
 | `gpiod` | libgpiod v2 — tools and library | [brgl/libgpiod](https://github.com/brgl/libgpiod) (branch `v2.2.x`) | autotools + cross-compile |
 | `napi-mac` | NAPI board MACs from EEPROM, `lanusb1..4` names | [lab240/napi-macs-from-eeprom](https://github.com/lab240/napi-macs-from-eeprom) (branch `c-port`) | `make test` + `make deb`, static, arm64 only |
 | `modlink` | Modbus TCP → RTU bridge (polls TCP devices, serves RTU) | napilab/modlink | Go, amd64 + arm64 |
-| `mbus-gw-t2r` | Multithreaded Modbus TCP → RTU gateway | napilab/mbus-gw-t2r | CMake + cross-toolchain |
+| `mbusgw-t2r` | Multithreaded Modbus TCP → RTU gateway | [napilab/mbus-gw-t2r](https://github.com/napilab/mbus-gw-t2r) | not built here: the upstream release `.deb` as is, `scripts/publish-mbusgw-t2r.sh` (amd64 + arm64). Replaces our own `mbus-gw-t2r` 1:0.13.x (`build-mbus-gw-t2r.sh`, no longer used): other name, paths and unit, remove the old package first |
 | `i2cscan` | I2C bus scanner, identifies chips by ID registers | [lab240/i2cscan](https://github.com/lab240/i2cscan) | gcc, static |
 | `rkdeveloptool` | Rockchip USB flashing tool (maskrom / loader), udev rule for non-root use | [rockchip-linux/rkdeveloptool](https://github.com/rockchip-linux/rkdeveloptool) | docker, Debian bullseye (glibc 2.31): Ubuntu 20.04+ / Debian 11+ |
 | `napi-switchd` | NAPI-Switch management daemon: REST API, web UI, health watchdog | [lab240/napiswitch](https://github.com/lab240/napiswitch) (`backend/`) | Go, arm64 only; script `build-napi-switch.sh` |
@@ -180,7 +180,6 @@ sudo build-napilab-repo.sh mbscan
 sudo build-napilab-repo.sh modbus-slave
 sudo build-napilab-repo.sh gpiod
 sudo build-napilab-repo.sh modlink
-sudo build-napilab-repo.sh mbus-gw-t2r
 sudo build-napilab-repo.sh i2cscan
 sudo build-napilab-repo.sh napi-mac
 sudo build-napilab-repo.sh napi-switch     # napi-switchd + napi-mrp
@@ -226,7 +225,7 @@ sudo apt update
 ### Install packages
 
 ```bash
-sudo apt install mbusd mbscan modbus-slave gpiod modlink mbus-gw-t2r i2cscan
+sudo apt install mbusd mbscan modbus-slave gpiod modlink mbusgw-t2r i2cscan
 sudo apt install napi-mac        # NAPI board only (arm64)
 sudo apt install napi-switchd    # NAPI-Switch only (arm64), pulls napi-mrp
 sudo apt install napi-mrp        # MRP ring node or test PC (arm64, amd64); kernel needs CONFIG_BRIDGE_MRP
