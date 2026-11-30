@@ -25,7 +25,7 @@ echo "Building telegraf-light from $(git -C src log --oneline -1)"
 # (version.env, plugins.txt); go fetches the toolchain from Telegraf's go.mod.
 # Upstream sources are cached in $WORKDIR/build/src.
 rm -rf $OUT
-OUT_DIR=$WORKDIR/build src/build-deb.sh $OUT arm64
+OUT_DIR=$WORKDIR/build src/build-deb.sh $OUT arm64 amd64
 
 reprepro -b $REPO remove stable telegraf-light || true
 for DEB in $OUT/telegraf-light_*.deb; do

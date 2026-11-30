@@ -156,7 +156,7 @@ chmod +x /usr/local/bin/build-napilab-repo.sh
 | `i2cscan` | Сканер шины I2C, определяет микросхемы по регистрам ID | [lab240/i2cscan](https://github.com/lab240/i2cscan) | gcc, static |
 | `napi-switchd` | Демон управления NAPI-Switch: REST API, веб-интерфейс, сторож здоровья | [lab240/napiswitch](https://github.com/lab240/napiswitch) (`backend/`) | Go, только arm64; скрипт `build-napi-switch.sh` |
 | `napi-mrp` | Демон кольца MRP (IEC 62439-2): `mrp_server` + `mrp` от Microchip | [microchip-ung/mrp](https://github.com/microchip-ung/mrp), версия зафиксирована в napiswitch `backend/deploy/build-deb.sh` | CMake, sysroot Debian trixie, arm64 + amd64; собирается вместе с `napi-switchd` |
-| `telegraf-light` | Telegraf только с плагинами NaPi (cpu, modbus, snmp, mqtt_consumer, системные метрики → influxdb_v2): 22 МБ вместо 300, ~20 МБ RSS. Заменяет пакет `telegraf` | [lab240/telegraf-ligth](https://github.com/lab240/telegraf-ligth), версия Telegraf и плагины в `version.env`, `plugins.txt` | Go, только arm64 |
+| `telegraf-light` | Telegraf только с плагинами NaPi (cpu, modbus, snmp, mqtt_consumer, системные метрики → influxdb_v2): 22 МБ вместо 300, ~20 МБ RSS. Заменяет пакет `telegraf` | [lab240/telegraf-ligth](https://github.com/lab240/telegraf-ligth), версия Telegraf и плагины в `version.env`, `plugins.txt` | Go, arm64 + amd64 |
 | `napi-avahi` | NAPI в сети без знания IP: mDNS-имя `napi<SoC>-<MAC>.local`, служба `_napi._tcp` с моделью, SoC, ОС, ролью, MAC; `napi-avahi list`. Утилиты поиска для ПК (`napi-finder.exe`) в исходном репозитории | [lab240/napi-avahi](https://github.com/lab240/napi-avahi) | `make test` + `make deb`, shell, Architecture all |
 | `influxdb2`, `influxdb2-cli` | База временных рядов InfluxDB 2 и её CLI: официальные пакеты InfluxData, кладутся в репозиторий как есть после проверки подписи (в Ubuntu/Debian их нет) | [influxdata/influxdb](https://github.com/influxdata/influxdb), версия задана в скрипте | скачивание + проверка GPG, arm64 + amd64 |
 | `donoff-server` | Локальный сервер розеток donoff: mosquitto для сети (avahi `_mqtt._tcp donoff=1`), история в InfluxDB 2, donoff-panel (плитки, команды, графики на :8090); `donoff-server show/passwd/bridge` | [dmnovikov/donoff-plate](https://github.com/dmnovikov/donoff-plate) (`packaging/donoff-server`) | Go, arm64 + amd64; зависит от `influxdb2` |
@@ -222,7 +222,7 @@ sudo apt install mbusd mbscan modbus-slave gpiod modlink mbus-gw-t2r i2cscan
 sudo apt install napi-mac        # только для платы NAPI (arm64)
 sudo apt install napi-switchd    # только NAPI-Switch (arm64), ставит и napi-mrp
 sudo apt install napi-mrp        # узел MRP-кольца или тестовый ПК (arm64, amd64); в ядре нужен CONFIG_BRIDGE_MRP
-sudo apt install telegraf-light  # Telegraf для NaPi (arm64), заменяет telegraf от InfluxData
+sudo apt install telegraf-light  # Telegraf для NaPi, заменяет telegraf от InfluxData
 sudo apt install napi-avahi      # платы NAPI: mDNS-имя napi<SoC>-<MAC>.local, _napi._tcp
 sudo apt install donoff-server   # локальный сервер donoff: mosquitto + InfluxDB 2 + панель :8090
 ```
